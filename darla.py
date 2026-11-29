@@ -917,3 +917,57 @@ class Solution:
         return best
 
 
+
+
+
+
+
+
+
+
+
+
+class Solution(object):
+    def friendRequests(self, n, restrictions, requests):
+        """
+        :type n: int
+        :type restrictions: List[List[int]]
+        :type requests: List[List[int]]
+        :rtype: List[bool]
+        """
+        parent = list(xrange(n))
+        size = [1] * n
+
+        def find(x):
+            while parent[x] != x:
+                parent[x] = parent[parent[x]]   # path compression
+                x = parent[x]
+            return x
+
+        result = []
+        for u, v in requests:
+            a, b = find(u), find(v)
+
+            if a == b:
+                result.append(True)
+                continue
+
+            allowed = True
+            for x, y in restrictions:
+                rx, ry = find(x), find(y)
+                if (rx == a and ry == b) or (rx == b and ry == a):
+                    allowed = False
+                    break
+
+            if allowed:
+                if size[a] < size[b]:   # union by size
+                    a, b = b, a
+                parent[b] = a
+                size[a] += size[b]
+
+            result.append(allowed)
+
+        return result
+
+
+
