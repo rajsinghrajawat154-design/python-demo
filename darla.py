@@ -1,3 +1,44 @@
+from collections import defaultdict
+
+class Solution(object):
+    def validArrangement(self, pairs):
+        graph = defaultdict(list)
+        degree = defaultdict(int)          # out-degree minus in-degree
+
+        for u, v in pairs:
+            graph[u].append(v)
+            degree[u] += 1
+            degree[v] -= 1
+
+        # the path must start at the node with out - in == 1,
+        # or anywhere if all degrees are balanced (it's a cycle)
+        start = pairs[0][0]
+        for node in degree:
+            if degree[node] == 1:
+                start = node
+                break
+
+        # iterative Hierholzer
+        stack = [start]
+        path = []
+        while stack:
+            u = stack[-1]
+            if graph[u]:
+                stack.append(graph[u].pop())
+            else:
+                path.append(stack.pop())
+
+        path.reverse()
+        return [[path[i], path[i + 1]] for i in xrange(len(path) - 1)]
+
+
+
+
+
+
+
+
+
 class Solution(object):
     def canAliceWin(self, n):
         """
