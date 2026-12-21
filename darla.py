@@ -16,6 +16,83 @@ class Solution(object):
 
 
 
+class Solution(object):
+    def possiblyEquals(self, s1, s2):
+        n, m = len(s1), len(s2)
+        memo = {}
+
+        # diff = (length matched so far from s1) - (length matched so far from s2)
+        def dfs(i, j, diff):
+            if i == n and j == m:
+                return diff == 0
+            key = (i, j, diff)
+            if key in memo:
+                return memo[key]
+
+            res = False
+
+            if diff == 0:
+                # both letters: must match exactly
+                if i < n and j < m and s1[i] == s2[j] and not s1[i].isdigit():
+                    if dfs(i + 1, j + 1, 0):
+                        res = True
+                # a digit run in s1 becomes a wildcard of that length
+                if not res and i < n and s1[i].isdigit():
+                    v, k = 0, i
+                    while k < n and s1[k].isdigit():
+                        v = v * 10 + int(s1[k])
+                        k += 1
+                        if dfs(k, j, diff + v):
+                            res = True
+                            break
+                # a digit run in s2 becomes a wildcard of that length
+                if not res and j < m and s2[j].isdigit():
+                    v, k = 0, j
+                    while k < m and s2[k].isdigit():
+                        v = v * 10 + int(s2[k])
+                        k += 1
+                        if dfs(i, k, diff - v):
+                            res = True
+                            break
+            elif diff > 0:
+                # s1 is ahead, so s2 must catch up
+                if j < m:
+                    if s2[j].isdigit():
+                        v, k = 0, j
+                        while k < m and s2[k].isdigit():
+                            v = v * 10 + int(s2[k])
+                            k += 1
+                            if dfs(i, k, diff - v):
+                                res = True
+                                break
+                    else:
+                        # a letter in s2 consumes one position of s1's wildcard
+                        res = dfs(i, j + 1, diff - 1)
+            else:
+                # s2 is ahead, so s1 must catch up
+                if i < n:
+                    if s1[i].isdigit():
+                        v, k = 0, i
+                        while k < n and s1[k].isdigit():
+                            v = v * 10 + int(s1[k])
+                            k += 1
+                            if dfs(k, j, diff + v):
+                                res = True
+                                break
+                    else:
+                        res = dfs(i + 1, j, diff + 1)
+
+            memo[key] = res
+            return res
+
+        return dfs(0, 0, 0)
+
+
+
+
+
+
+
 
 
 
