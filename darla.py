@@ -30,7 +30,19 @@ class Solution(object):
         return 8
 
 
-
+class Solution(object):
+    def toggleLightBulbs(self, bulbs):
+        """
+        :type bulbs: List[int]
+        :rtype: List[int]
+        """
+        state = set()
+        for b in bulbs:
+            if b in state:
+                state.remove(b)
+            else:
+                state.add(b)
+        return sorted(state)
 
 
 
