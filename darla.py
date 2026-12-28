@@ -1,4 +1,79 @@
 class Solution(object):
+    def minLights(self, lights):
+        """
+        :type lights: List[int]
+        :rtype: int
+        """
+        n = len(lights)
+        if n == 0:
+            return 0
+
+        diff = [0] * (n + 1)
+        for i in xrange(n):
+            v = lights[i]
+            if v > 0:
+                left = max(0, i - v)
+                right = min(n - 1, i + v)
+                diff[left] += 1
+                diff[right + 1] -= 1
+
+        added = 0
+        curr = 0
+        i = 0
+        while i < n:
+            curr += diff[i]
+            if curr == 0:
+                added += 1
+                if i + 1 < n:
+                    curr += diff[i + 1]
+                if i + 2 < n:
+                    curr += diff[i + 2]
+                i += 3
+            else:
+                i += 1
+
+        return added
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+class Solution(object):
     def isPrefixString(self, s, words):
         cur = ""
         for w in words:
